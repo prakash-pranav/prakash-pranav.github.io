@@ -4,190 +4,315 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pranav Prakash</title>
-<meta name="description" content="Pranav Prakash — neuroscience student at Case Western Reserve University. Research in neuro-oncology, neurodevelopment, and systems neuroscience.">
+<meta name="description" content="Pranav Prakash, neuroscience student at Case Western Reserve University. Research in neuro-oncology, development, and systems neuroscience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #efe9dd;
-    --text: #1d1d1b;
-    --muted: #6b6359;
-    --rule: #d9d1c2;
-    --link: #8a7a6c;
-    --link-hover: #1d1d1b;
+    --bg: #f2f1ed;
+    --text: #1c1c1a;
+    --muted: #6e6a64;
+    --rule: #dad7d0;
+    --link: #8b7e75;
     --accent: #a64fc0;
-    --bar: #2b2b2b;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    border-top: 4px solid var(--bar);
-    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-    font-size: 19px;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 660px;
-    margin: 0 auto;
-    padding: 72px 20px 96px;
-  }
-  h1 {
-    font-size: 32px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    margin: 0 0 24px;
-  }
-  h2 {
+    border-top: 4px solid var(--text);
+    font-family: var(--mono);
     font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin: 56px 0 18px;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
+    line-height: 1.65;
   }
-  p { margin: 0 0 16px; }
-  a {
-    color: var(--link);
-    text-decoration: none;
-    transition: color 0.15s;
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--text); }
+
+  nav {
+    position: fixed; top: 28px; right: 40px;
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
   }
-  a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
-  .links a { margin-right: 2px; }
-  .links .sep { color: var(--muted); }
-  ul.entries { list-style: none; padding: 0; margin: 0; }
-  ul.entries li { margin: 0 0 20px; }
-  .title { display: block; }
-  a.title { color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-  a.title:hover { text-decoration-color: var(--text); }
-  .meta { display: block; font-size: 16px; color: var(--muted); line-height: 1.5; }
-  .desc { display: block; font-size: 17px; margin-top: 6px; }
-  .tag-unused {
-    display: inline-block;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-left: 6px;
-    vertical-align: 2px;
+  nav a { color: var(--text); }
+  nav a:hover { color: var(--accent); }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 88px 40px 120px; }
+
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: 52px; line-height: 1.1; letter-spacing: -0.01em;
+    margin: 0 0 40px;
   }
-  .project { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: start; }
-  .project-fig { margin: 4px 0 0; background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
-  .project-fig img { display: block; width: 100%; height: auto; }
-  @media (max-width: 640px) {
-    .project { grid-template-columns: 1fr; gap: 16px; }
-    .project-fig { max-width: 240px; }
+  .tagline { color: var(--muted); margin: 0 0 40px; }
+
+  .bio { max-width: 680px; }
+  .bio p { margin: 0 0 16px; }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: 22px 0; margin: 40px 0 0; max-width: 760px;
   }
-  .note { font-size: 15px; color: var(--muted); margin-top: 8px; }
-  footer { margin-top: 64px; font-size: 15px; color: var(--muted); }
-  @media (max-width: 480px) {
-    body { font-size: 17px; }
-    main { padding: 48px 16px 72px; }
-    h1 { font-size: 27px; }
+  .label {
+    display: block; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+
+  section { margin-top: 96px; }
+  h2 {
+    font-size: 11px; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 18px;
+  }
+
+  .project { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; }
+  .project h3 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: 30px; line-height: 1.2; margin: 0 0 18px;
+  }
+  .project p { margin: 0; max-width: 600px; }
+  .project figure { margin: 0; }
+  .project svg { display: block; width: 100%; height: auto; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-weight: 400; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 0 16px 10px 0; border-bottom: 1px solid var(--rule);
+  }
+  td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+  td.year { width: 72px; color: var(--muted); }
+  td.venue { width: 230px; color: var(--muted); }
+  .ptitle { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.4; margin-bottom: 4px; }
+  .authors { display: block; font-size: 12.5px; color: var(--muted); }
+  .authors strong { color: var(--text); font-weight: 500; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  footer { margin-top: 96px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 16px; padding: 20px 16px 0; }
+    main { padding: 40px 16px 80px; }
+    h1 { font-size: 38px; }
+    .facts { grid-template-columns: 1fr; gap: 14px; }
+    .project { grid-template-columns: 1fr; gap: 28px; }
+    .project figure { max-width: 240px; }
+    .project h3 { font-size: 24px; }
+    section { margin-top: 64px; }
+    td.venue { display: none; }
+    td.year { width: 48px; }
   }
 </style>
 </head>
 <body>
+
+<nav>
+  <a href="#projects">Projects</a>
+  <a href="#publications">Publications</a>
+  <a href="#abstracts">Abstracts</a>
+  <a href="cv.pdf">CV</a>
+</nav>
+
 <main>
 
   <h1>Pranav Prakash</h1>
 
-  <p>
-    I'm a neuroscience student at Case Western Reserve University. My research
-    interests include neuro-oncology, development, and systems neuroscience.
-  </p>
-  <p>
-    I'm currently a researcher in the Lathia Lab at Cleveland Clinic, where I
-    study glioblastoma stem cells. I am also involved in clinical research in the
-    Skull Base Lab at Cleveland Clinic, studying outcomes after tumor resection.
-    Previously, I worked in the Aghi Lab at UCSF on immune responses in
-    glioblastoma and did clinical research in radiation oncology at University
-    Hospitals Cleveland Medical Center.
-  </p>
-
-  <p class="links">
-    <a href="mailto:pxp468@case.edu">Email</a> <span class="sep">·</span>
-    <a href="cv.pdf">CV</a> <span class="sep">·</span>
-    <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=peKICV8AAAAJ">Google Scholar</a>
-  </p>
-
-  <h2>Projects</h2>
-  <div class="project">
-    <div class="project-text">
-      <span class="title">Synaptic potentiation and synaptic clustering store the same memory in different dendritic architectures</span>
-      <span class="desc">
-        Pyramidal neurons run two parallel input&ndash;output architectures within one
-        dendritic tree: a rate architecture and a timing architecture carried by dendritic
-        Na⁺ spikes (Kim, Ujfalussy &amp; Lengyel, 2023). In a detailed CA1 neuron model, I
-        stored the same place field by LTP or by clustering synapses onto single branches.
-        LTP changed mainly the rate architecture, while clustering reshaped the timing
-        architecture, turning the clustered branches into new computational subunits.
-      </span>
-    </div>
-    <figure class="project-fig">
-      <img src="fig1.svg" alt="Schematic: a dendritic tree before learning, then the same memory stored either by LTP of dispersed synapses or by clustering synapses onto one branch.">
-    </figure>
+  <div class="bio">
+    <p>I'm a neuroscience student at Case Western Reserve University. My research interests include neuro-oncology, development, and systems neuroscience.</p>
+    <p>I'm currently a researcher in the Lathia Lab at Cleveland Clinic, where I study glioblastoma stem cells. I am also involved in clinical research in the Skull Base Lab at Cleveland Clinic, studying outcomes after tumor resection. Previously, I worked in the Aghi Lab at UCSF on immune responses in glioblastoma and did clinical research in radiation oncology at University Hospitals Cleveland Medical Center.</p>
   </div>
 
-  <h2>Publications</h2>
-  <ul class="entries">
-    <li>
-      <span class="title">Tumor microenvironment shapes the spatial organization of glioblastoma cell states</span>
-      <span class="meta"><strong>Prakash P</strong>, Trippett J, Ehsan C, Namkung J, Lad M, Aghi MK. <em>Neuro-Oncology</em> 28(3):585–596, 2026.</span>
-    </li>
-    <li>
-      <span class="title">Recent advances and future prospects in gene delivery platforms for glioblastoma: a review</span>
-      <span class="meta">Haddad AF, Ramesh R, Agudelo JAP, Salha C, <strong>Prakash P</strong>, et al. <em>JAMA Neurology</em>, 2026.</span>
-    </li>
-    <li>
-      <span class="title">Influence of microbiome in intraprostatic inflammation and prostate cancer</span>
-      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>The Prostate</em> 84(13):1179–1188, 2024.</span>
-    </li>
-    <li>
-      <span class="title">Risk factors influencing chronic inflammation in neoplastic transition to prostate cancer</span>
-      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>Journal of Translational Genetics and Genomics</em> 8(4):312–327, 2024.</span>
-    </li>
-    <li>
-      <span class="title">Gut microbiome and risk of lethal prostate cancer: beyond the boundaries</span>
-      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>Cancers</em> 15(23):5681, 2023.</span>
-    </li>
-  </ul>
+  <div class="facts">
+    <div><span class="label">University</span>Case Western Reserve<br>B.S. Neuroscience, 2027</div>
+    <div><span class="label">Research</span>Lathia Lab<br>Cleveland Clinic</div>
+    <div><span class="label">Links</span><a href="mailto:pxp468@case.edu">Email</a><br><a href="cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=peKICV8AAAAJ">Google Scholar</a></div>
+  </div>
 
-  <h2>Conference abstracts</h2>
-  <ul class="entries">
-    <li>
-      <span class="title">Astrocyte and endothelial niches differentially reprogram glioblastoma stem cell transcriptomic signatures and functional behavior</span>
-      <span class="meta"><strong>Prakash P</strong>, et al. Society for Neuro-Oncology Annual Meeting, 2026.</span>
-    </li>
-    <li>
-      <span class="title">Rolandic involvement and preoperative tumor volume predict persistent postoperative seizures</span>
-      <span class="meta">Thapliyal M, <strong>Prakash P</strong>, et al. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
-    </li>
-    <li>
-      <span class="title">Divergent age distributions of cranial neuralgias in the United States: a population-based analysis, 2016–2024</span>
-      <span class="meta">Xiong Y*, <strong>Prakash P*</strong>, et al. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
-    </li>
-    <li>
-      <span class="title">Temozolomide reduces polarization and infiltration of anti-tumoral hybrid neutrophils in glioblastoma</span>
-      <span class="meta">Ehsan C, et al., including <strong>Prakash P</strong>. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
-    </li>
-    <li>
-      <span class="title">DOTATATE-PET-guided multimodal treatment of glomus jugulare paragangliomas improves tinnitus resolution and surgical outcomes</span>
-      <span class="meta"><strong>Prakash P</strong>, Choi S, Ash S, Jones R, Mowry S, Semaan M, Perlow H, et al. <em>Neuro-Oncology</em> 27(Suppl 5):v111, 2025. SNO/WFNOS 2025.</span>
-    </li>
-    <li>
-      <span class="title">Reversing glioblastoma-induced changes in bone marrow hematopoiesis slows tumor growth</span>
-      <span class="meta">Lad M, <strong>Prakash P</strong>, Ehsan C, Namkung J, Sati A, Aghi M. <em>Neuro-Oncology</em> 27(Suppl 5):v472, 2025. SNO/WFNOS 2025.</span>
-    </li>
-  </ul>
-  <p class="note">* Equal contribution.</p>
+  <section id="projects">
+    <h2>Project</h2>
+    <div class="project">
+      <div>
+        <h3>Synaptic potentiation and synaptic clustering store the same memory in different dendritic architectures</h3>
+        <p>Pyramidal neurons run two parallel input&ndash;output architectures within one dendritic tree: a rate architecture and a timing architecture carried by dendritic Na⁺ spikes (Kim, Ujfalussy &amp; Lengyel, 2023). In a detailed CA1 neuron model, I stored the same place field by LTP or by clustering synapses onto single branches. LTP changed mainly the rate architecture, while clustering reshaped the timing architecture, turning the clustered branches into new computational subunits.</p>
+      </div>
+      <figure>
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="A dendritic tree before learning, then the same memory stored either by LTP of dispersed synapses or by clustering synapses onto one branch." preserveAspectRatio="xMidYMid meet" viewBox="0 0 131.305379 148.886929">
+<defs>
+<g>
+<g id="f1glyph-0-0">
+<path d="M 0.953125 0 L 0.421875 0 L 0.421875 -4.625 L 0.984375 -4.625 L 0.984375 -2.984375 C 1.234375 -3.285156 1.539062 -3.4375 1.90625 -3.4375 C 2.113281 -3.4375 2.304688 -3.394531 2.484375 -3.3125 C 2.671875 -3.226562 2.820312 -3.109375 2.9375 -2.953125 C 3.0625 -2.804688 3.15625 -2.625 3.21875 -2.40625 C 3.289062 -2.195312 3.328125 -1.972656 3.328125 -1.734375 C 3.328125 -1.148438 3.1875 -0.703125 2.90625 -0.390625 C 2.625 -0.078125 2.28125 0.078125 1.875 0.078125 C 1.476562 0.078125 1.171875 -0.0859375 0.953125 -0.421875 Z M 0.9375 -1.703125 C 0.9375 -1.296875 0.992188 -1.003906 1.109375 -0.828125 C 1.285156 -0.535156 1.523438 -0.390625 1.828125 -0.390625 C 2.078125 -0.390625 2.289062 -0.5 2.46875 -0.71875 C 2.65625 -0.9375 2.75 -1.257812 2.75 -1.6875 C 2.75 -2.125 2.660156 -2.445312 2.484375 -2.65625 C 2.316406 -2.863281 2.109375 -2.96875 1.859375 -2.96875 C 1.609375 -2.96875 1.390625 -2.859375 1.203125 -2.640625 C 1.023438 -2.421875 0.9375 -2.109375 0.9375 -1.703125 Z M 0.9375 -1.703125 "/>
+</g>
+<g id="f1glyph-0-1">
+<path d="M 2.71875 -1.078125 L 3.3125 -1 C 3.21875 -0.664062 3.046875 -0.398438 2.796875 -0.203125 C 2.546875 -0.015625 2.222656 0.078125 1.828125 0.078125 C 1.335938 0.078125 0.945312 -0.0703125 0.65625 -0.375 C 0.375 -0.675781 0.234375 -1.101562 0.234375 -1.65625 C 0.234375 -2.21875 0.378906 -2.65625 0.671875 -2.96875 C 0.960938 -3.28125 1.335938 -3.4375 1.796875 -3.4375 C 2.242188 -3.4375 2.609375 -3.28125 2.890625 -2.96875 C 3.179688 -2.664062 3.328125 -2.238281 3.328125 -1.6875 C 3.328125 -1.65625 3.328125 -1.601562 3.328125 -1.53125 L 0.828125 -1.53125 C 0.847656 -1.164062 0.953125 -0.882812 1.140625 -0.6875 C 1.328125 -0.488281 1.5625 -0.390625 1.84375 -0.390625 C 2.050781 -0.390625 2.226562 -0.441406 2.375 -0.546875 C 2.519531 -0.660156 2.632812 -0.835938 2.71875 -1.078125 Z M 0.859375 -2 L 2.734375 -2 C 2.703125 -2.28125 2.628906 -2.492188 2.515625 -2.640625 C 2.335938 -2.859375 2.101562 -2.96875 1.8125 -2.96875 C 1.550781 -2.96875 1.332031 -2.878906 1.15625 -2.703125 C 0.976562 -2.523438 0.878906 -2.289062 0.859375 -2 Z M 0.859375 -2 "/>
+</g>
+<g id="f1glyph-0-2">
+<path d="M 0.5625 0 L 0.5625 -2.90625 L 0.0625 -2.90625 L 0.0625 -3.359375 L 0.5625 -3.359375 L 0.5625 -3.71875 C 0.5625 -3.9375 0.582031 -4.101562 0.625 -4.21875 C 0.675781 -4.363281 0.769531 -4.476562 0.90625 -4.5625 C 1.050781 -4.65625 1.242188 -4.703125 1.484375 -4.703125 C 1.648438 -4.703125 1.828125 -4.6875 2.015625 -4.65625 L 1.9375 -4.15625 C 1.820312 -4.175781 1.707031 -4.1875 1.59375 -4.1875 C 1.425781 -4.1875 1.304688 -4.148438 1.234375 -4.078125 C 1.160156 -4.003906 1.125 -3.863281 1.125 -3.65625 L 1.125 -3.359375 L 1.78125 -3.359375 L 1.78125 -2.90625 L 1.125 -2.90625 L 1.125 0 Z M 0.5625 0 "/>
+</g>
+<g id="f1glyph-0-3">
+<path d="M 0.21875 -1.671875 C 0.21875 -2.296875 0.390625 -2.757812 0.734375 -3.0625 C 1.023438 -3.3125 1.375 -3.4375 1.78125 -3.4375 C 2.25 -3.4375 2.628906 -3.285156 2.921875 -2.984375 C 3.210938 -2.679688 3.359375 -2.257812 3.359375 -1.71875 C 3.359375 -1.289062 3.289062 -0.953125 3.15625 -0.703125 C 3.03125 -0.453125 2.84375 -0.257812 2.59375 -0.125 C 2.351562 0.0078125 2.082031 0.078125 1.78125 0.078125 C 1.3125 0.078125 0.929688 -0.0703125 0.640625 -0.375 C 0.359375 -0.675781 0.21875 -1.109375 0.21875 -1.671875 Z M 0.796875 -1.671875 C 0.796875 -1.242188 0.890625 -0.921875 1.078125 -0.703125 C 1.265625 -0.492188 1.5 -0.390625 1.78125 -0.390625 C 2.070312 -0.390625 2.304688 -0.492188 2.484375 -0.703125 C 2.671875 -0.921875 2.765625 -1.253906 2.765625 -1.703125 C 2.765625 -2.109375 2.671875 -2.414062 2.484375 -2.625 C 2.296875 -2.84375 2.0625 -2.953125 1.78125 -2.953125 C 1.5 -2.953125 1.265625 -2.847656 1.078125 -2.640625 C 0.890625 -2.429688 0.796875 -2.109375 0.796875 -1.671875 Z M 0.796875 -1.671875 "/>
+</g>
+<g id="f1glyph-0-4">
+<path d="M 0.421875 0 L 0.421875 -3.359375 L 0.9375 -3.359375 L 0.9375 -2.84375 C 1.0625 -3.082031 1.175781 -3.238281 1.28125 -3.3125 C 1.394531 -3.394531 1.519531 -3.4375 1.65625 -3.4375 C 1.851562 -3.4375 2.050781 -3.375 2.25 -3.25 L 2.046875 -2.71875 C 1.910156 -2.800781 1.769531 -2.84375 1.625 -2.84375 C 1.5 -2.84375 1.382812 -2.804688 1.28125 -2.734375 C 1.1875 -2.660156 1.117188 -2.554688 1.078125 -2.421875 C 1.015625 -2.210938 0.984375 -1.988281 0.984375 -1.75 L 0.984375 0 Z M 0.421875 0 "/>
+</g>
+<g id="f1glyph-0-5">
+</g>
+<g id="f1glyph-0-6">
+<path d="M 0.40625 0 L 0.40625 -4.625 L 0.984375 -4.625 L 0.984375 0 Z M 0.40625 0 "/>
+</g>
+<g id="f1glyph-0-7">
+<path d="M 2.609375 -0.40625 C 2.398438 -0.226562 2.195312 -0.101562 2 -0.03125 C 1.8125 0.0390625 1.601562 0.078125 1.375 0.078125 C 1.007812 0.078125 0.726562 -0.0078125 0.53125 -0.1875 C 0.332031 -0.375 0.234375 -0.609375 0.234375 -0.890625 C 0.234375 -1.046875 0.269531 -1.191406 0.34375 -1.328125 C 0.414062 -1.460938 0.515625 -1.570312 0.640625 -1.65625 C 0.765625 -1.738281 0.898438 -1.800781 1.046875 -1.84375 C 1.160156 -1.875 1.328125 -1.90625 1.546875 -1.9375 C 2.015625 -1.988281 2.351562 -2.050781 2.5625 -2.125 C 2.570312 -2.207031 2.578125 -2.257812 2.578125 -2.28125 C 2.578125 -2.507812 2.519531 -2.671875 2.40625 -2.765625 C 2.257812 -2.890625 2.046875 -2.953125 1.765625 -2.953125 C 1.492188 -2.953125 1.296875 -2.90625 1.171875 -2.8125 C 1.046875 -2.71875 0.953125 -2.554688 0.890625 -2.328125 L 0.328125 -2.390625 C 0.378906 -2.628906 0.460938 -2.820312 0.578125 -2.96875 C 0.691406 -3.113281 0.859375 -3.226562 1.078125 -3.3125 C 1.296875 -3.394531 1.550781 -3.4375 1.84375 -3.4375 C 2.132812 -3.4375 2.367188 -3.398438 2.546875 -3.328125 C 2.722656 -3.265625 2.851562 -3.179688 2.9375 -3.078125 C 3.019531 -2.972656 3.078125 -2.84375 3.109375 -2.6875 C 3.128906 -2.59375 3.140625 -2.414062 3.140625 -2.15625 L 3.140625 -1.40625 C 3.140625 -0.875 3.148438 -0.535156 3.171875 -0.390625 C 3.203125 -0.253906 3.253906 -0.125 3.328125 0 L 2.734375 0 C 2.671875 -0.113281 2.628906 -0.25 2.609375 -0.40625 Z M 2.5625 -1.6875 C 2.363281 -1.601562 2.054688 -1.53125 1.640625 -1.46875 C 1.398438 -1.4375 1.234375 -1.398438 1.140625 -1.359375 C 1.046875 -1.316406 0.972656 -1.253906 0.921875 -1.171875 C 0.867188 -1.085938 0.84375 -1 0.84375 -0.90625 C 0.84375 -0.75 0.898438 -0.617188 1.015625 -0.515625 C 1.128906 -0.421875 1.296875 -0.375 1.515625 -0.375 C 1.734375 -0.375 1.925781 -0.421875 2.09375 -0.515625 C 2.269531 -0.609375 2.394531 -0.738281 2.46875 -0.90625 C 2.53125 -1.03125 2.5625 -1.21875 2.5625 -1.46875 Z M 2.5625 -1.6875 "/>
+</g>
+<g id="f1glyph-0-8">
+<path d="M 0.421875 0 L 0.421875 -3.359375 L 0.9375 -3.359375 L 0.9375 -2.875 C 1.1875 -3.25 1.539062 -3.4375 2 -3.4375 C 2.207031 -3.4375 2.394531 -3.398438 2.5625 -3.328125 C 2.726562 -3.253906 2.851562 -3.15625 2.9375 -3.03125 C 3.019531 -2.914062 3.082031 -2.773438 3.125 -2.609375 C 3.144531 -2.503906 3.15625 -2.320312 3.15625 -2.0625 L 3.15625 0 L 2.578125 0 L 2.578125 -2.046875 C 2.578125 -2.273438 2.554688 -2.445312 2.515625 -2.5625 C 2.472656 -2.675781 2.394531 -2.765625 2.28125 -2.828125 C 2.164062 -2.898438 2.035156 -2.9375 1.890625 -2.9375 C 1.640625 -2.9375 1.425781 -2.859375 1.25 -2.703125 C 1.082031 -2.546875 1 -2.253906 1 -1.828125 L 1 0 Z M 0.421875 0 "/>
+</g>
+<g id="f1glyph-0-9">
+<path d="M 0.421875 -3.984375 L 0.421875 -4.625 L 1 -4.625 L 1 -3.984375 Z M 0.421875 0 L 0.421875 -3.359375 L 1 -3.359375 L 1 0 Z M 0.421875 0 "/>
+</g>
+<g id="f1glyph-0-10">
+<path d="M 0.328125 0.28125 L 0.875 0.359375 C 0.894531 0.523438 0.957031 0.648438 1.0625 0.734375 C 1.207031 0.835938 1.398438 0.890625 1.640625 0.890625 C 1.910156 0.890625 2.113281 0.835938 2.25 0.734375 C 2.394531 0.628906 2.492188 0.484375 2.546875 0.296875 C 2.578125 0.171875 2.59375 -0.0703125 2.59375 -0.4375 C 2.34375 -0.144531 2.03125 0 1.65625 0 C 1.195312 0 0.835938 -0.164062 0.578125 -0.5 C 0.328125 -0.832031 0.203125 -1.234375 0.203125 -1.703125 C 0.203125 -2.015625 0.257812 -2.304688 0.375 -2.578125 C 0.5 -2.847656 0.671875 -3.054688 0.890625 -3.203125 C 1.109375 -3.359375 1.363281 -3.4375 1.65625 -3.4375 C 2.050781 -3.4375 2.378906 -3.273438 2.640625 -2.953125 L 2.640625 -3.359375 L 3.171875 -3.359375 L 3.171875 -0.453125 C 3.171875 0.0664062 3.113281 0.4375 3 0.65625 C 2.894531 0.875 2.726562 1.046875 2.5 1.171875 C 2.269531 1.296875 1.988281 1.359375 1.65625 1.359375 C 1.25 1.359375 0.921875 1.269531 0.671875 1.09375 C 0.429688 0.914062 0.316406 0.644531 0.328125 0.28125 Z M 0.796875 -1.734375 C 0.796875 -1.296875 0.878906 -0.972656 1.046875 -0.765625 C 1.222656 -0.566406 1.445312 -0.46875 1.71875 -0.46875 C 1.976562 -0.46875 2.195312 -0.566406 2.375 -0.765625 C 2.550781 -0.972656 2.640625 -1.289062 2.640625 -1.71875 C 2.640625 -2.125 2.546875 -2.429688 2.359375 -2.640625 C 2.179688 -2.847656 1.960938 -2.953125 1.703125 -2.953125 C 1.453125 -2.953125 1.238281 -2.847656 1.0625 -2.640625 C 0.882812 -2.441406 0.796875 -2.140625 0.796875 -1.734375 Z M 0.796875 -1.734375 "/>
+</g>
+<g id="f1glyph-0-11">
+<path d="M 0.46875 0 L 0.46875 -4.625 L 1.09375 -4.625 L 1.09375 -0.546875 L 3.359375 -0.546875 L 3.359375 0 Z M 0.46875 0 "/>
+</g>
+<g id="f1glyph-0-12">
+<path d="M 1.671875 0 L 1.671875 -4.078125 L 0.15625 -4.078125 L 0.15625 -4.625 L 3.828125 -4.625 L 3.828125 -4.078125 L 2.296875 -4.078125 L 2.296875 0 Z M 1.671875 0 "/>
+</g>
+<g id="f1glyph-0-13">
+<path d="M 0.5 0 L 0.5 -4.625 L 2.25 -4.625 C 2.550781 -4.625 2.785156 -4.613281 2.953125 -4.59375 C 3.179688 -4.550781 3.367188 -4.472656 3.515625 -4.359375 C 3.671875 -4.253906 3.796875 -4.109375 3.890625 -3.921875 C 3.984375 -3.734375 4.03125 -3.523438 4.03125 -3.296875 C 4.03125 -2.898438 3.90625 -2.5625 3.65625 -2.28125 C 3.40625 -2.007812 2.953125 -1.875 2.296875 -1.875 L 1.109375 -1.875 L 1.109375 0 Z M 1.109375 -2.421875 L 2.3125 -2.421875 C 2.707031 -2.421875 2.988281 -2.492188 3.15625 -2.640625 C 3.320312 -2.796875 3.40625 -3.003906 3.40625 -3.265625 C 3.40625 -3.460938 3.351562 -3.628906 3.25 -3.765625 C 3.15625 -3.910156 3.03125 -4.003906 2.875 -4.046875 C 2.769531 -4.066406 2.578125 -4.078125 2.296875 -4.078125 L 1.109375 -4.078125 Z M 1.109375 -2.421875 "/>
+</g>
+<g id="f1glyph-0-14">
+<path d="M 2.609375 -1.234375 L 3.171875 -1.15625 C 3.109375 -0.769531 2.953125 -0.46875 2.703125 -0.25 C 2.453125 -0.03125 2.144531 0.078125 1.78125 0.078125 C 1.320312 0.078125 0.953125 -0.0703125 0.671875 -0.375 C 0.390625 -0.675781 0.25 -1.109375 0.25 -1.671875 C 0.25 -2.023438 0.304688 -2.335938 0.421875 -2.609375 C 0.546875 -2.878906 0.726562 -3.082031 0.96875 -3.21875 C 1.21875 -3.363281 1.488281 -3.4375 1.78125 -3.4375 C 2.144531 -3.4375 2.441406 -3.34375 2.671875 -3.15625 C 2.898438 -2.96875 3.050781 -2.707031 3.125 -2.375 L 2.5625 -2.28125 C 2.507812 -2.507812 2.414062 -2.679688 2.28125 -2.796875 C 2.15625 -2.910156 1.992188 -2.96875 1.796875 -2.96875 C 1.515625 -2.96875 1.285156 -2.863281 1.109375 -2.65625 C 0.929688 -2.445312 0.84375 -2.125 0.84375 -1.6875 C 0.84375 -1.226562 0.925781 -0.894531 1.09375 -0.6875 C 1.269531 -0.488281 1.492188 -0.390625 1.765625 -0.390625 C 1.992188 -0.390625 2.179688 -0.457031 2.328125 -0.59375 C 2.484375 -0.726562 2.578125 -0.941406 2.609375 -1.234375 Z M 2.609375 -1.234375 "/>
+</g>
+<g id="f1glyph-0-15">
+<path d="M 2.625 0 L 2.625 -0.5 C 2.363281 -0.113281 2.007812 0.078125 1.5625 0.078125 C 1.363281 0.078125 1.175781 0.0390625 1 -0.03125 C 0.832031 -0.113281 0.707031 -0.210938 0.625 -0.328125 C 0.539062 -0.441406 0.484375 -0.582031 0.453125 -0.75 C 0.421875 -0.851562 0.40625 -1.03125 0.40625 -1.28125 L 0.40625 -3.359375 L 0.984375 -3.359375 L 0.984375 -1.5 C 0.984375 -1.195312 0.992188 -0.992188 1.015625 -0.890625 C 1.054688 -0.742188 1.132812 -0.625 1.25 -0.53125 C 1.363281 -0.445312 1.503906 -0.40625 1.671875 -0.40625 C 1.847656 -0.40625 2.007812 -0.445312 2.15625 -0.53125 C 2.300781 -0.625 2.40625 -0.742188 2.46875 -0.890625 C 2.53125 -1.046875 2.5625 -1.269531 2.5625 -1.5625 L 2.5625 -3.359375 L 3.140625 -3.359375 L 3.140625 0 Z M 2.625 0 "/>
+</g>
+<g id="f1glyph-0-16">
+<path d="M 0.203125 -1 L 0.765625 -1.09375 C 0.796875 -0.863281 0.878906 -0.6875 1.015625 -0.5625 C 1.160156 -0.445312 1.363281 -0.390625 1.625 -0.390625 C 1.882812 -0.390625 2.078125 -0.441406 2.203125 -0.546875 C 2.335938 -0.648438 2.40625 -0.773438 2.40625 -0.921875 C 2.40625 -1.054688 2.347656 -1.160156 2.234375 -1.234375 C 2.148438 -1.273438 1.957031 -1.335938 1.65625 -1.421875 C 1.238281 -1.523438 0.945312 -1.613281 0.78125 -1.6875 C 0.625 -1.769531 0.503906 -1.878906 0.421875 -2.015625 C 0.335938 -2.148438 0.296875 -2.300781 0.296875 -2.46875 C 0.296875 -2.613281 0.328125 -2.75 0.390625 -2.875 C 0.460938 -3 0.554688 -3.109375 0.671875 -3.203125 C 0.765625 -3.265625 0.882812 -3.316406 1.03125 -3.359375 C 1.1875 -3.410156 1.351562 -3.4375 1.53125 -3.4375 C 1.789062 -3.4375 2.019531 -3.394531 2.21875 -3.3125 C 2.414062 -3.238281 2.5625 -3.132812 2.65625 -3 C 2.757812 -2.875 2.828125 -2.703125 2.859375 -2.484375 L 2.296875 -2.40625 C 2.273438 -2.582031 2.203125 -2.71875 2.078125 -2.8125 C 1.960938 -2.914062 1.789062 -2.96875 1.5625 -2.96875 C 1.300781 -2.96875 1.113281 -2.921875 1 -2.828125 C 0.894531 -2.742188 0.84375 -2.644531 0.84375 -2.53125 C 0.84375 -2.457031 0.863281 -2.390625 0.90625 -2.328125 C 0.957031 -2.265625 1.03125 -2.210938 1.125 -2.171875 C 1.1875 -2.148438 1.359375 -2.101562 1.640625 -2.03125 C 2.035156 -1.925781 2.3125 -1.835938 2.46875 -1.765625 C 2.632812 -1.703125 2.757812 -1.601562 2.84375 -1.46875 C 2.9375 -1.34375 2.984375 -1.179688 2.984375 -0.984375 C 2.984375 -0.796875 2.925781 -0.617188 2.8125 -0.453125 C 2.707031 -0.285156 2.550781 -0.15625 2.34375 -0.0625 C 2.132812 0.03125 1.898438 0.078125 1.640625 0.078125 C 1.203125 0.078125 0.867188 -0.0078125 0.640625 -0.1875 C 0.410156 -0.375 0.265625 -0.644531 0.203125 -1 Z M 0.203125 -1 "/>
+</g>
+<g id="f1glyph-0-17">
+<path d="M 1.671875 -0.515625 L 1.75 0 C 1.59375 0.03125 1.445312 0.046875 1.3125 0.046875 C 1.113281 0.046875 0.957031 0.015625 0.84375 -0.046875 C 0.726562 -0.117188 0.644531 -0.207031 0.59375 -0.3125 C 0.550781 -0.414062 0.53125 -0.640625 0.53125 -0.984375 L 0.53125 -2.90625 L 0.109375 -2.90625 L 0.109375 -3.359375 L 0.53125 -3.359375 L 0.53125 -4.1875 L 1.09375 -4.53125 L 1.09375 -3.359375 L 1.671875 -3.359375 L 1.671875 -2.90625 L 1.09375 -2.90625 L 1.09375 -0.953125 C 1.09375 -0.785156 1.101562 -0.675781 1.125 -0.625 C 1.144531 -0.582031 1.175781 -0.546875 1.21875 -0.515625 C 1.269531 -0.492188 1.335938 -0.484375 1.421875 -0.484375 C 1.484375 -0.484375 1.566406 -0.492188 1.671875 -0.515625 Z M 1.671875 -0.515625 "/>
+</g>
+<g id="f1glyph-0-18">
+<path d="M 2.609375 0 L 2.609375 -0.421875 C 2.390625 -0.0859375 2.078125 0.078125 1.671875 0.078125 C 1.398438 0.078125 1.148438 0.00390625 0.921875 -0.140625 C 0.703125 -0.285156 0.53125 -0.488281 0.40625 -0.75 C 0.28125 -1.019531 0.21875 -1.328125 0.21875 -1.671875 C 0.21875 -2.003906 0.273438 -2.304688 0.390625 -2.578125 C 0.503906 -2.859375 0.671875 -3.070312 0.890625 -3.21875 C 1.109375 -3.363281 1.359375 -3.4375 1.640625 -3.4375 C 1.835938 -3.4375 2.015625 -3.390625 2.171875 -3.296875 C 2.335938 -3.210938 2.46875 -3.101562 2.5625 -2.96875 L 2.5625 -4.625 L 3.125 -4.625 L 3.125 0 Z M 0.8125 -1.671875 C 0.8125 -1.242188 0.898438 -0.921875 1.078125 -0.703125 C 1.253906 -0.492188 1.46875 -0.390625 1.71875 -0.390625 C 1.96875 -0.390625 2.175781 -0.488281 2.34375 -0.6875 C 2.519531 -0.894531 2.609375 -1.207031 2.609375 -1.625 C 2.609375 -2.082031 2.519531 -2.414062 2.34375 -2.625 C 2.164062 -2.84375 1.945312 -2.953125 1.6875 -2.953125 C 1.4375 -2.953125 1.226562 -2.847656 1.0625 -2.640625 C 0.894531 -2.441406 0.8125 -2.117188 0.8125 -1.671875 Z M 0.8125 -1.671875 "/>
+</g>
+</g>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0.335938 L 130.613281 0.335938 L 130.613281 148.4375 L 0 148.4375 Z M 0 0.335938 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
 
-  <footer>Last updated December 2026.</footer>
+</g>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 9.832994 74.443975 L 35.754557 93.238188 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 9.832994 74.443975 L 37.745502 74.443975 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 9.832994 74.443975 L 35.754557 55.649762 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 119.257924 L 97.560265 138.052137 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 119.257924 L 99.555137 119.257924 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 119.257924 L 97.560265 100.463711 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 29.6261 L 97.560265 48.420313 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 29.6261 L 99.555137 29.6261 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(60.391235%, 60.391235%, 60.391235%)" stroke-opacity="1" stroke-miterlimit="10" d="M 71.642629 29.6261 L 97.560265 10.835814 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(90.979004%, 14.117432%, 16.470337%)" stroke-opacity="0.3" stroke-miterlimit="10" d="M 82.528036 37.519198 L 97.560265 48.420313 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 43.329575 84.563634 C 50.775005 93.96074 58.055504 103.153647 65.175 112.138428 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 62.74424 111.003549 L 65.175 112.138428 L 64.625232 109.515249 Z M 62.74424 111.003549 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill="none" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 43.329575 64.324316 C 50.775005 54.92721 58.055504 45.734303 65.175 36.745596 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill-rule="nonzero" fill="rgb(0%, 0%, 0%)" fill-opacity="1" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 64.625232 39.372701 L 65.175 36.745596 L 62.74424 37.884401 Z M 64.625232 39.372701 " transform="matrix(0.994738, 0, 0, -0.994738, 0, 148.438949)"/>
+<path fill-rule="nonzero" fill="rgb(47.842407%, 47.842407%, 47.842407%)" fill-opacity="1" d="M 9.78125 77.113281 C 10.503906 77.113281 11.195312 76.824219 11.707031 76.3125 C 12.21875 75.800781 12.503906 75.109375 12.503906 74.386719 C 12.503906 73.664062 12.21875 72.972656 11.707031 72.460938 C 11.195312 71.949219 10.503906 71.664062 9.78125 71.664062 C 9.058594 71.664062 8.367188 71.949219 7.855469 72.460938 C 7.34375 72.972656 7.058594 73.664062 7.058594 74.386719 C 7.058594 75.109375 7.34375 75.800781 7.855469 76.3125 C 8.367188 76.824219 9.058594 77.113281 9.78125 77.113281 Z M 9.78125 77.113281 "/>
+<path fill-rule="nonzero" fill="rgb(47.842407%, 47.842407%, 47.842407%)" fill-opacity="1" d="M 71.265625 32.53125 C 71.988281 32.53125 72.679688 32.246094 73.191406 31.734375 C 73.703125 31.222656 73.988281 30.53125 73.988281 29.808594 C 73.988281 29.085938 73.703125 28.390625 73.191406 27.882812 C 72.679688 27.371094 71.988281 27.082031 71.265625 27.082031 C 70.542969 27.082031 69.847656 27.371094 69.339844 27.882812 C 68.828125 28.390625 68.539062 29.085938 68.539062 29.808594 C 68.539062 30.53125 68.828125 31.222656 69.339844 31.734375 C 69.847656 32.246094 70.542969 32.53125 71.265625 32.53125 Z M 71.265625 32.53125 "/>
+<path fill-rule="nonzero" fill="rgb(47.842407%, 47.842407%, 47.842407%)" fill-opacity="1" d="M 71.265625 121.691406 C 71.988281 121.691406 72.679688 121.40625 73.191406 120.894531 C 73.703125 120.382812 73.988281 119.691406 73.988281 118.96875 C 73.988281 118.246094 73.703125 117.550781 73.191406 117.039062 C 72.679688 116.53125 71.988281 116.242188 71.265625 116.242188 C 70.542969 116.242188 69.847656 116.53125 69.339844 117.039062 C 68.828125 117.550781 68.539062 118.246094 68.539062 118.96875 C 68.539062 119.691406 68.828125 120.382812 69.339844 120.894531 C 69.847656 121.40625 70.542969 121.691406 71.265625 121.691406 Z M 71.265625 121.691406 "/>
+<g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
+<use xlink:href="#f1glyph-0-0" x="2.11475" y="111.091531"/>
+<use xlink:href="#f1glyph-0-1" x="5.709732" y="111.091531"/>
+<use xlink:href="#f1glyph-0-2" x="9.304714" y="111.091531"/>
+<use xlink:href="#f1glyph-0-3" x="11.102206" y="111.091531"/>
+<use xlink:href="#f1glyph-0-4" x="14.697188" y="111.091531"/>
+<use xlink:href="#f1glyph-0-1" x="16.850297" y="111.091531"/>
+<use xlink:href="#f1glyph-0-5" x="20.44528" y="111.091531"/>
+<use xlink:href="#f1glyph-0-6" x="22.242771" y="111.091531"/>
+<use xlink:href="#f1glyph-0-1" x="23.678177" y="111.091531"/>
+<use xlink:href="#f1glyph-0-7" x="27.273159" y="111.091531"/>
+<use xlink:href="#f1glyph-0-4" x="30.868141" y="111.091531"/>
+<use xlink:href="#f1glyph-0-8" x="33.021251" y="111.091531"/>
+<use xlink:href="#f1glyph-0-9" x="36.616233" y="111.091531"/>
+<use xlink:href="#f1glyph-0-8" x="38.05164" y="111.091531"/>
+<use xlink:href="#f1glyph-0-10" x="41.646622" y="111.091531"/>
+</g>
+<g fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1">
+<use xlink:href="#f1glyph-0-11" x="102.204704" y="31.610274"/>
+</g>
+<g fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1">
+<use xlink:href="#f1glyph-0-12" x="105.333403" y="31.610274"/>
+<use xlink:href="#f1glyph-0-13" x="109.284003" y="31.610274"/>
+</g>
+<g fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1">
+<use xlink:href="#f1glyph-0-14" x="102.204704" y="120.770104"/>
+<use xlink:href="#f1glyph-0-6" x="105.437601" y="120.770104"/>
+<use xlink:href="#f1glyph-0-15" x="106.873008" y="120.770104"/>
+<use xlink:href="#f1glyph-0-16" x="110.46799" y="120.770104"/>
+<use xlink:href="#f1glyph-0-17" x="113.700888" y="120.770104"/>
+<use xlink:href="#f1glyph-0-1" x="115.498379" y="120.770104"/>
+<use xlink:href="#f1glyph-0-4" x="119.093361" y="120.770104"/>
+<use xlink:href="#f1glyph-0-1" x="121.24647" y="120.770104"/>
+<use xlink:href="#f1glyph-0-18" x="124.841453" y="120.770104"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 25.25 64.386719 C 25.574219 64.386719 25.882812 64.261719 26.113281 64.03125 C 26.339844 63.804688 26.46875 63.492188 26.46875 63.171875 C 26.46875 62.847656 26.339844 62.539062 26.113281 62.308594 C 25.882812 62.082031 25.574219 61.953125 25.25 61.953125 C 24.929688 61.953125 24.617188 62.082031 24.390625 62.308594 C 24.160156 62.539062 24.03125 62.847656 24.03125 63.171875 C 24.03125 63.492188 24.160156 63.804688 24.390625 64.03125 C 24.617188 64.261719 24.929688 64.386719 25.25 64.386719 Z M 25.25 64.386719 "/>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 31.699219 59.714844 C 32.019531 59.714844 32.332031 59.585938 32.558594 59.359375 C 32.789062 59.128906 32.914062 58.820312 32.914062 58.496094 C 32.914062 58.171875 32.789062 57.863281 32.558594 57.636719 C 32.332031 57.40625 32.019531 57.277344 31.699219 57.277344 C 31.375 57.277344 31.0625 57.40625 30.835938 57.636719 C 30.605469 57.863281 30.480469 58.171875 30.480469 58.496094 C 30.480469 58.820312 30.605469 59.128906 30.835938 59.359375 C 31.0625 59.585938 31.375 59.714844 31.699219 59.714844 Z M 31.699219 59.714844 "/>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 19.5 75.605469 C 19.824219 75.605469 20.132812 75.476562 20.359375 75.25 C 20.589844 75.019531 20.71875 74.710938 20.71875 74.386719 C 20.71875 74.0625 20.589844 73.753906 20.359375 73.527344 C 20.132812 73.296875 19.824219 73.167969 19.5 73.167969 C 19.175781 73.167969 18.867188 73.296875 18.636719 73.527344 C 18.410156 73.753906 18.28125 74.0625 18.28125 74.386719 C 18.28125 74.710938 18.410156 75.019531 18.636719 75.25 C 18.867188 75.476562 19.175781 75.605469 19.5 75.605469 Z M 19.5 75.605469 "/>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 26.441406 75.605469 C 26.765625 75.605469 27.074219 75.476562 27.304688 75.25 C 27.53125 75.019531 27.660156 74.710938 27.660156 74.386719 C 27.660156 74.0625 27.53125 73.753906 27.304688 73.527344 C 27.074219 73.296875 26.765625 73.167969 26.441406 73.167969 C 26.117188 73.167969 25.808594 73.296875 25.578125 73.527344 C 25.351562 73.753906 25.222656 74.0625 25.222656 74.386719 C 25.222656 74.710938 25.351562 75.019531 25.578125 75.25 C 25.808594 75.476562 26.117188 75.605469 26.441406 75.605469 Z M 26.441406 75.605469 "/>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 18.804688 82.148438 C 19.128906 82.148438 19.4375 82.019531 19.667969 81.792969 C 19.894531 81.5625 20.023438 81.253906 20.023438 80.929688 C 20.023438 80.605469 19.894531 80.296875 19.667969 80.070312 C 19.4375 79.839844 19.128906 79.710938 18.804688 79.710938 C 18.484375 79.710938 18.171875 79.839844 17.945312 80.070312 C 17.714844 80.296875 17.585938 80.605469 17.585938 80.929688 C 17.585938 81.253906 17.714844 81.5625 17.945312 81.792969 C 18.171875 82.019531 18.484375 82.148438 18.804688 82.148438 Z M 18.804688 82.148438 "/>
+<path fill-rule="nonzero" fill="rgb(35.293579%, 35.293579%, 35.293579%)" fill-opacity="1" d="M 31.699219 91.496094 C 32.019531 91.496094 32.332031 91.367188 32.558594 91.140625 C 32.789062 90.910156 32.914062 90.601562 32.914062 90.277344 C 32.914062 89.953125 32.789062 89.644531 32.558594 89.417969 C 32.332031 89.1875 32.019531 89.058594 31.699219 89.058594 C 31.375 89.058594 31.0625 89.1875 30.835938 89.417969 C 30.605469 89.644531 30.480469 89.953125 30.480469 90.277344 C 30.480469 90.601562 30.605469 90.910156 30.835938 91.140625 C 31.0625 91.367188 31.375 91.496094 31.699219 91.496094 Z M 31.699219 91.496094 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 86.734375 20.816406 C 87.324219 20.816406 87.890625 20.582031 88.308594 20.164062 C 88.726562 19.746094 88.960938 19.179688 88.960938 18.589844 C 88.960938 18 88.726562 17.433594 88.308594 17.019531 C 87.890625 16.601562 87.324219 16.367188 86.734375 16.367188 C 86.144531 16.367188 85.578125 16.601562 85.160156 17.019531 C 84.746094 17.433594 84.511719 18 84.511719 18.589844 C 84.511719 19.179688 84.746094 19.746094 85.160156 20.164062 C 85.578125 20.582031 86.144531 20.816406 86.734375 20.816406 Z M 86.734375 20.816406 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 93.179688 16.140625 C 93.769531 16.140625 94.335938 15.90625 94.753906 15.488281 C 95.171875 15.074219 95.40625 14.507812 95.40625 13.917969 C 95.40625 13.328125 95.171875 12.761719 94.753906 12.34375 C 94.335938 11.925781 93.769531 11.691406 93.179688 11.691406 C 92.589844 11.691406 92.023438 11.925781 91.609375 12.34375 C 91.191406 12.761719 90.957031 13.328125 90.957031 13.917969 C 90.957031 14.507812 91.191406 15.074219 91.609375 15.488281 C 92.023438 15.90625 92.589844 16.140625 93.179688 16.140625 Z M 93.179688 16.140625 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 80.984375 32.03125 C 81.574219 32.03125 82.140625 31.796875 82.554688 31.378906 C 82.972656 30.964844 83.207031 30.398438 83.207031 29.808594 C 83.207031 29.21875 82.972656 28.652344 82.554688 28.234375 C 82.140625 27.816406 81.574219 27.582031 80.984375 27.582031 C 80.394531 27.582031 79.828125 27.816406 79.410156 28.234375 C 78.992188 28.652344 78.757812 29.21875 78.757812 29.808594 C 78.757812 30.398438 78.992188 30.964844 79.410156 31.378906 C 79.828125 31.796875 80.394531 32.03125 80.984375 32.03125 Z M 80.984375 32.03125 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 87.925781 32.03125 C 88.515625 32.03125 89.082031 31.796875 89.496094 31.378906 C 89.914062 30.964844 90.148438 30.398438 90.148438 29.808594 C 90.148438 29.21875 89.914062 28.652344 89.496094 28.234375 C 89.082031 27.816406 88.515625 27.582031 87.925781 27.582031 C 87.335938 27.582031 86.769531 27.816406 86.351562 28.234375 C 85.933594 28.652344 85.699219 29.21875 85.699219 29.808594 C 85.699219 30.398438 85.933594 30.964844 86.351562 31.378906 C 86.769531 31.796875 87.335938 32.03125 87.925781 32.03125 Z M 87.925781 32.03125 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 80.289062 38.574219 C 80.878906 38.574219 81.445312 38.339844 81.863281 37.921875 C 82.277344 37.507812 82.511719 36.941406 82.511719 36.351562 C 82.511719 35.761719 82.277344 35.195312 81.863281 34.777344 C 81.445312 34.359375 80.878906 34.125 80.289062 34.125 C 79.699219 34.125 79.132812 34.359375 78.714844 34.777344 C 78.300781 35.195312 78.066406 35.761719 78.066406 36.351562 C 78.066406 36.941406 78.300781 37.507812 78.714844 37.921875 C 79.132812 38.339844 79.699219 38.574219 80.289062 38.574219 Z M 80.289062 38.574219 "/>
+<path fill-rule="nonzero" fill="rgb(9.01947%, 63.528442%, 72.155762%)" fill-opacity="1" d="M 93.179688 47.921875 C 93.769531 47.921875 94.335938 47.6875 94.753906 47.269531 C 95.171875 46.855469 95.40625 46.289062 95.40625 45.699219 C 95.40625 45.109375 95.171875 44.542969 94.753906 44.125 C 94.335938 43.707031 93.769531 43.472656 93.179688 43.472656 C 92.589844 43.472656 92.023438 43.707031 91.609375 44.125 C 91.191406 44.542969 90.957031 45.109375 90.957031 45.699219 C 90.957031 46.289062 91.191406 46.855469 91.609375 47.269531 C 92.023438 47.6875 92.589844 47.921875 93.179688 47.921875 Z M 93.179688 47.921875 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 84.15625 110.839844 C 84.480469 110.839844 84.789062 110.710938 85.019531 110.480469 C 85.246094 110.253906 85.375 109.941406 85.375 109.621094 C 85.375 109.296875 85.246094 108.988281 85.019531 108.757812 C 84.789062 108.53125 84.480469 108.402344 84.15625 108.402344 C 83.832031 108.402344 83.523438 108.53125 83.296875 108.757812 C 83.066406 108.988281 82.9375 109.296875 82.9375 109.621094 C 82.9375 109.941406 83.066406 110.253906 83.296875 110.480469 C 83.523438 110.710938 83.832031 110.839844 84.15625 110.839844 Z M 84.15625 110.839844 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 86.476562 109.15625 C 86.800781 109.15625 87.109375 109.027344 87.339844 108.796875 C 87.566406 108.570312 87.695312 108.261719 87.695312 107.9375 C 87.695312 107.613281 87.566406 107.304688 87.339844 107.074219 C 87.109375 106.847656 86.800781 106.71875 86.476562 106.71875 C 86.152344 106.71875 85.84375 106.847656 85.617188 107.074219 C 85.386719 107.304688 85.257812 107.613281 85.257812 107.9375 C 85.257812 108.261719 85.386719 108.570312 85.617188 108.796875 C 85.84375 109.027344 86.152344 109.15625 86.476562 109.15625 Z M 86.476562 109.15625 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 88.796875 107.472656 C 89.121094 107.472656 89.429688 107.34375 89.660156 107.117188 C 89.886719 106.886719 90.015625 106.578125 90.015625 106.253906 C 90.015625 105.929688 89.886719 105.621094 89.660156 105.394531 C 89.429688 105.164062 89.121094 105.035156 88.796875 105.035156 C 88.472656 105.035156 88.164062 105.164062 87.9375 105.394531 C 87.707031 105.621094 87.578125 105.929688 87.578125 106.253906 C 87.578125 106.578125 87.707031 106.886719 87.9375 107.117188 C 88.164062 107.34375 88.472656 107.472656 88.796875 107.472656 Z M 88.796875 107.472656 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 91.117188 105.789062 C 91.441406 105.789062 91.75 105.660156 91.980469 105.433594 C 92.207031 105.207031 92.335938 104.894531 92.335938 104.570312 C 92.335938 104.25 92.207031 103.9375 91.980469 103.710938 C 91.75 103.480469 91.441406 103.355469 91.117188 103.355469 C 90.792969 103.355469 90.484375 103.480469 90.257812 103.710938 C 90.027344 103.9375 89.898438 104.25 89.898438 104.570312 C 89.898438 104.894531 90.027344 105.207031 90.257812 105.433594 C 90.484375 105.660156 90.792969 105.789062 91.117188 105.789062 Z M 91.117188 105.789062 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 93.4375 104.109375 C 93.761719 104.109375 94.070312 103.980469 94.300781 103.75 C 94.527344 103.523438 94.65625 103.210938 94.65625 102.890625 C 94.65625 102.566406 94.527344 102.257812 94.300781 102.027344 C 94.070312 101.800781 93.761719 101.671875 93.4375 101.671875 C 93.117188 101.671875 92.804688 101.800781 92.578125 102.027344 C 92.347656 102.257812 92.21875 102.566406 92.21875 102.890625 C 92.21875 103.210938 92.347656 103.523438 92.578125 103.75 C 92.804688 103.980469 93.117188 104.109375 93.4375 104.109375 Z M 93.4375 104.109375 "/>
+<path fill-rule="nonzero" fill="rgb(77.253723%, 10.588074%, 49.01886%)" fill-opacity="1" d="M 95.757812 102.425781 C 96.082031 102.425781 96.390625 102.296875 96.621094 102.070312 C 96.847656 101.839844 96.976562 101.53125 96.976562 101.207031 C 96.976562 100.882812 96.847656 100.574219 96.621094 100.34375 C 96.390625 100.117188 96.082031 99.988281 95.757812 99.988281 C 95.4375 99.988281 95.125 100.117188 94.898438 100.34375 C 94.667969 100.574219 94.539062 100.882812 94.539062 101.207031 C 94.539062 101.53125 94.667969 101.839844 94.898438 102.070312 C 95.125 102.296875 95.4375 102.425781 95.757812 102.425781 Z M 95.757812 102.425781 "/>
+</svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <table>
+      <thead><tr><th>Year</th><th>Paper</th><th class="venue">Journal</th></tr></thead>
+      <tbody>
+        <tr><td class="year">2026</td><td><span class="ptitle">Tumor microenvironment shapes the spatial organization of glioblastoma cell states</span><span class="authors"><strong>Prakash P</strong>, Trippett J, Ehsan C, Namkung J, Lad M, Aghi MK</span></td><td class="venue">Neuro-Oncology</td></tr>
+        <tr><td class="year">2026</td><td><span class="ptitle">Recent advances and future prospects in gene delivery platforms for glioblastoma: a review</span><span class="authors">Haddad AF, Ramesh R, Agudelo JAP, Salha C, <strong>Prakash P</strong>, et al.</span></td><td class="venue">JAMA Neurology</td></tr>
+        <tr><td class="year">2024</td><td><span class="ptitle">Influence of microbiome in intraprostatic inflammation and prostate cancer</span><span class="authors"><strong>Prakash P</strong>, Verma S, Gupta S</span></td><td class="venue">The Prostate</td></tr>
+        <tr><td class="year">2024</td><td><span class="ptitle">Risk factors influencing chronic inflammation in neoplastic transition to prostate cancer</span><span class="authors"><strong>Prakash P</strong>, Verma S, Gupta S</span></td><td class="venue">J Transl Genet Genom</td></tr>
+        <tr><td class="year">2023</td><td><span class="ptitle">Gut microbiome and risk of lethal prostate cancer: beyond the boundaries</span><span class="authors"><strong>Prakash P</strong>, Verma S, Gupta S</span></td><td class="venue">Cancers</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="abstracts">
+    <h2>Conference abstracts</h2>
+    <table>
+      <thead><tr><th>Year</th><th>Abstract</th><th class="venue">Meeting</th></tr></thead>
+      <tbody>
+        <tr><td class="year">2026</td><td><span class="ptitle">Astrocyte and endothelial niches differentially reprogram glioblastoma stem cell transcriptomic signatures and functional behavior</span><span class="authors"><strong>Prakash P</strong>, et al.</span></td><td class="venue">SNO</td></tr>
+        <tr><td class="year">2026</td><td><span class="ptitle">Rolandic involvement and preoperative tumor volume predict persistent postoperative seizures</span><span class="authors">Thapliyal M, <strong>Prakash P</strong>, et al.</span></td><td class="venue">CNS</td></tr>
+        <tr><td class="year">2026</td><td><span class="ptitle">Divergent age distributions of cranial neuralgias in the United States: a population-based analysis, 2016&ndash;2024</span><span class="authors">Xiong Y*, <strong>Prakash P*</strong>, et al.</span></td><td class="venue">CNS</td></tr>
+        <tr><td class="year">2026</td><td><span class="ptitle">Temozolomide reduces polarization and infiltration of anti-tumoral hybrid neutrophils in glioblastoma</span><span class="authors">Ehsan C, et al., including <strong>Prakash P</strong></span></td><td class="venue">CNS</td></tr>
+        <tr><td class="year">2025</td><td><span class="ptitle">DOTATATE-PET-guided multimodal treatment of glomus jugulare paragangliomas improves tinnitus resolution and surgical outcomes</span><span class="authors"><strong>Prakash P</strong>, Choi S, Ash S, Jones R, Mowry S, Semaan M, Perlow H, et al.</span></td><td class="venue">SNO/WFNOS</td></tr>
+        <tr><td class="year">2025</td><td><span class="ptitle">Reversing glioblastoma-induced changes in bone marrow hematopoiesis slows tumor growth</span><span class="authors">Lad M, <strong>Prakash P</strong>, Ehsan C, Namkung J, Sati A, Aghi M</span></td><td class="venue">SNO/WFNOS</td></tr>
+      </tbody>
+    </table>
+    <p class="note">* Equal contribution</p>
+  </section>
+
+  <footer>Last updated December 2026</footer>
 
 </main>
 </body>
