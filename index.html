@@ -54,7 +54,8 @@
   .bio p { margin: 0 0 16px; }
 
   .facts {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    display: flex; flex-wrap: wrap; gap: 36px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
     border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
     padding: 22px 0; margin: 40px 0 0; max-width: 760px;
   }
@@ -98,7 +99,7 @@
     nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 16px; padding: 20px 16px 0; }
     main { padding: 40px 16px 80px; }
     h1 { font-size: 38px; }
-    .facts { grid-template-columns: 1fr; gap: 14px; }
+    .facts { gap: 24px; }
     .project { grid-template-columns: 1fr; gap: 28px; }
     .project figure { max-width: 240px; }
     .project h3 { font-size: 24px; }
@@ -127,13 +128,13 @@
   </div>
 
   <div class="facts">
-    <div><span class="label">University</span>Case Western Reserve<br>B.S. Neuroscience, 2027</div>
-    <div><span class="label">Research</span>Lathia Lab<br>Cleveland Clinic</div>
-    <div><span class="label">Links</span><a href="mailto:pxp468@case.edu">Email</a><br><a href="cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=peKICV8AAAAJ">Google Scholar</a></div>
+    <a href="mailto:pxp468@case.edu">Email</a>
+    <a href="cv.pdf">CV</a>
+    <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=peKICV8AAAAJ">Google Scholar</a>
   </div>
 
   <section id="projects">
-    <h2>Project</h2>
+    <h2>Projects</h2>
     <div class="project">
       <div>
         <h3>Synaptic potentiation and synaptic clustering store the same memory in different dendritic architectures</h3>
