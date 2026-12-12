@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav Prakash</title>
+<meta name="description" content="Pranav Prakash — neuroscience student at Case Western Reserve University. Research in neuro-oncology, neurodevelopment, and systems neuroscience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #efe9dd;
+    --text: #1d1d1b;
+    --muted: #6b6359;
+    --rule: #d9d1c2;
+    --link: #8a7a6c;
+    --link-hover: #1d1d1b;
+    --accent: #a64fc0;
+    --bar: #2b2b2b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    border-top: 4px solid var(--bar);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 72px 20px 96px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0 0 24px;
+  }
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 56px 0 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  p { margin: 0 0 16px; }
+  a {
+    color: var(--link);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+  .links a { margin-right: 2px; }
+  .links .sep { color: var(--muted); }
+  ul.entries { list-style: none; padding: 0; margin: 0; }
+  ul.entries li { margin: 0 0 20px; }
+  .title { display: block; }
+  a.title { color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a.title:hover { text-decoration-color: var(--text); }
+  .meta { display: block; font-size: 16px; color: var(--muted); line-height: 1.5; }
+  .desc { display: block; font-size: 17px; margin-top: 6px; }
+  .tag-unused {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+  .project { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: start; }
+  .project-fig { margin: 4px 0 0; background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+  .project-fig img { display: block; width: 100%; height: auto; }
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; gap: 16px; }
+    .project-fig { max-width: 240px; }
+  }
+  .note { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  footer { margin-top: 64px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    main { padding: 48px 16px 72px; }
+    h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Pranav Prakash</h1>
+
+  <p>
+    I'm a neuroscience student at Case Western Reserve University. My research
+    interests include neuro-oncology, development, and systems neuroscience.
+  </p>
+  <p>
+    I'm currently a researcher in the Lathia Lab at Cleveland Clinic, where I
+    study glioblastoma stem cells. I am also involved in clinical research in the
+    Skull Base Lab at Cleveland Clinic, studying outcomes after tumor resection.
+    Previously, I worked in the Aghi Lab at UCSF on immune responses in
+    glioblastoma and did clinical research in radiation oncology at University
+    Hospitals Cleveland Medical Center.
+  </p>
+
+  <p class="links">
+    <a href="mailto:pxp468@case.edu">Email</a> <span class="sep">·</span>
+    <a href="cv.pdf">CV</a> <span class="sep">·</span>
+    <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=peKICV8AAAAJ">Google Scholar</a>
+  </p>
+
+  <h2>Projects</h2>
+  <div class="project">
+    <div class="project-text">
+      <span class="title">Synaptic potentiation and synaptic clustering store the same memory in different dendritic architectures</span>
+      <span class="desc">
+        Pyramidal neurons run two parallel input&ndash;output architectures within one
+        dendritic tree: a rate architecture and a timing architecture carried by dendritic
+        Na⁺ spikes (Kim, Ujfalussy &amp; Lengyel, 2023). In a detailed CA1 neuron model, I
+        stored the same place field by LTP or by clustering synapses onto single branches.
+        LTP changed mainly the rate architecture, while clustering reshaped the timing
+        architecture, turning the clustered branches into new computational subunits.
+      </span>
+    </div>
+    <figure class="project-fig">
+      <img src="fig1.svg" alt="Schematic: a dendritic tree before learning, then the same memory stored either by LTP of dispersed synapses or by clustering synapses onto one branch.">
+    </figure>
+  </div>
+
+  <h2>Publications</h2>
+  <ul class="entries">
+    <li>
+      <span class="title">Tumor microenvironment shapes the spatial organization of glioblastoma cell states</span>
+      <span class="meta"><strong>Prakash P</strong>, Trippett J, Ehsan C, Namkung J, Lad M, Aghi MK. <em>Neuro-Oncology</em> 28(3):585–596, 2026.</span>
+    </li>
+    <li>
+      <span class="title">Recent advances and future prospects in gene delivery platforms for glioblastoma: a review</span>
+      <span class="meta">Haddad AF, Ramesh R, Agudelo JAP, Salha C, <strong>Prakash P</strong>, et al. <em>JAMA Neurology</em>, 2026.</span>
+    </li>
+    <li>
+      <span class="title">Influence of microbiome in intraprostatic inflammation and prostate cancer</span>
+      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>The Prostate</em> 84(13):1179–1188, 2024.</span>
+    </li>
+    <li>
+      <span class="title">Risk factors influencing chronic inflammation in neoplastic transition to prostate cancer</span>
+      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>Journal of Translational Genetics and Genomics</em> 8(4):312–327, 2024.</span>
+    </li>
+    <li>
+      <span class="title">Gut microbiome and risk of lethal prostate cancer: beyond the boundaries</span>
+      <span class="meta"><strong>Prakash P</strong>, Verma S, Gupta S. <em>Cancers</em> 15(23):5681, 2023.</span>
+    </li>
+  </ul>
+
+  <h2>Conference abstracts</h2>
+  <ul class="entries">
+    <li>
+      <span class="title">Astrocyte and endothelial niches differentially reprogram glioblastoma stem cell transcriptomic signatures and functional behavior</span>
+      <span class="meta"><strong>Prakash P</strong>, et al. Society for Neuro-Oncology Annual Meeting, 2026.</span>
+    </li>
+    <li>
+      <span class="title">Rolandic involvement and preoperative tumor volume predict persistent postoperative seizures</span>
+      <span class="meta">Thapliyal M, <strong>Prakash P</strong>, et al. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
+    </li>
+    <li>
+      <span class="title">Divergent age distributions of cranial neuralgias in the United States: a population-based analysis, 2016–2024</span>
+      <span class="meta">Xiong Y*, <strong>Prakash P*</strong>, et al. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
+    </li>
+    <li>
+      <span class="title">Temozolomide reduces polarization and infiltration of anti-tumoral hybrid neutrophils in glioblastoma</span>
+      <span class="meta">Ehsan C, et al., including <strong>Prakash P</strong>. Congress of Neurological Surgeons Annual Meeting, 2026.</span>
+    </li>
+    <li>
+      <span class="title">DOTATATE-PET-guided multimodal treatment of glomus jugulare paragangliomas improves tinnitus resolution and surgical outcomes</span>
+      <span class="meta"><strong>Prakash P</strong>, Choi S, Ash S, Jones R, Mowry S, Semaan M, Perlow H, et al. <em>Neuro-Oncology</em> 27(Suppl 5):v111, 2025. SNO/WFNOS 2025.</span>
+    </li>
+    <li>
+      <span class="title">Reversing glioblastoma-induced changes in bone marrow hematopoiesis slows tumor growth</span>
+      <span class="meta">Lad M, <strong>Prakash P</strong>, Ehsan C, Namkung J, Sati A, Aghi M. <em>Neuro-Oncology</em> 27(Suppl 5):v472, 2025. SNO/WFNOS 2025.</span>
+    </li>
+  </ul>
+  <p class="note">* Equal contribution.</p>
+
+  <footer>Last updated December 2026.</footer>
+
+</main>
+</body>
+</html>
